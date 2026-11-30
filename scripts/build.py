@@ -1,6 +1,6 @@
 """Rebuild the static catalog and skill downloads using only Python's standard library."""
 from pathlib import Path
-import json,re,zipfile
+import hashlib,json,re,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs'; OUT.mkdir(exist_ok=True)
 (OUT/'downloads').mkdir(exist_ok=True)
@@ -32,3 +32,20 @@ data={'items':items,'system':(ROOT/'adapters/base-system.txt').read_text(),'sour
 (OUT/'catalog.js').write_text('window.LIBRARY = '+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+';\n')
 (OUT/'.nojekyll').touch()
 print(f'Built {len(items)} entries and {sum(i["kind"]=="Skill" for i in items)} skill ZIPs.')
+
+# Give each asset an immutable URL. A cached pre-update script must never
+# be reused with a new HTML layout that removed the script's controls.
+assets=OUT/'assets'
+assets.mkdir(exist_ok=True)
+index=(OUT/'index.html').read_text()
+for name in ('styles.css','catalog.js','app.js'):
+ content=(OUT/name).read_bytes()
+ digest=hashlib.sha256(content).hexdigest()[:16]
+ stem,extension=name.rsplit('.',1)
+ url=f'assets/{stem}.{digest}.{extension}'
+ (OUT/url).write_bytes(content)
+ pattern=r'((?:src|href)=")(?:(?:assets/)?'+re.escape(stem)+r'(?:\.[0-9a-f]+)?\.'+extension+r')(?:\?[^" ]*)?(")'
+ index,count=re.subn(pattern,lambda m:m[1]+url+m[2],index)
+ if count!=1: raise ValueError(f'Expected one asset reference for {name}; found {count}')
+(OUT/'index.html').write_text(index)
+print('Versioned CSS, catalog, and application assets by content hash.')

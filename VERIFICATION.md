@@ -16,3 +16,16 @@ Limits:
 - No GitHub Pages deployment was performed, as the requested delivery is a ready-to-upload package.
 - No live Claude or LM Studio inference test was performed. Model adherence and tool-dependent upstream workflows depend on the chosen model and agent environment.
 - Desktop browser interactions were checked; responsive CSS is included but a separate mobile browser pass was not performed.
+
+## Simplified interface update
+
+- Removed the manual handoff builder and session bundle views, controls, and handlers.
+- Verified Create handoff and Resume work shortcuts open their self-contained prompts in the browser.
+- Verified the math-tutor templator still assembles its Unicode instructions.
+- Confirmed existing browser-saved prompts still load after the update.
+- Browser console reported no errors during these checks; JavaScript syntax check passed.
+- The generated catalog still has 37 published entries. Browser-local entries are separate and are not included in the package.
+
+## Deployment cache fix
+
+The simplified HTML originally reused the previous version's asset URLs. Cached JavaScript could attach filter handlers, then fail on a removed builder control before initial rendering or shortcut registration. The old CSS also lacked the shortcut card styles. The build now emits content-hashed filenames for CSS, catalog, and application JavaScript and updates all three HTML references. Checked that each referenced asset exists, matches its source, and has the expected SHA-256 filename.

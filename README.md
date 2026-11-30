@@ -15,21 +15,19 @@ The `docs/` folder is prebuilt. No npm install, AI API key, backend, custom doma
 
 ## Use the app
 
-- **Library:** search, filter, save favorites, inspect instructions, fill prompt placeholders, copy text, and download skill ZIPs.
+- **Library:** search, filter, save favorites, inspect instructions, fill prompt placeholders, copy text, and download skill ZIPs. Prominent Create handoff and Resume work shortcuts open self-contained prompts: paste Create handoff in your current chat, then paste the agent-generated handoff and Resume work into your new chat.
 - **Prompt templator:** load the engineering math tutor or a blank starting point; edit the role, format, method, extra instructions, and optional task. Copy or download the assembled prompt. “Save in this browser” adds a local library entry, separately from the published catalog. Each save creates a new entry. Remove local entries from their detail view.
-- **Session bundle:** add selected skills and prompts, paste project context or a prior handoff, enter the next task, and copy/download a combined Markdown message. Supporting Markdown files can be included. Token counts are rough character-based estimates, not a tokenizer measurement.
-- **Handoff builder:** structure your notes into a Markdown handoff and send it to the bundle builder. This does not automatically retrieve or summarize another chat. Use the `session-handoff` skill inside that chat to generate the summary first.
 - **Getting started:** Claude and LM Studio usage, source attribution, and persistence details.
 
 The math-tutor prompt preserves your instructions. The templator rearranges the section labels, while leaving the editable instruction content intact. You can use it for non-math prompts too.
 
 ## Claude and LM Studio
 
-For Claude chat or LM Studio, paste a selected prompt or bundle into a new chat. For Claude Code, extract a downloaded skill folder into `.claude/skills/` in your project, then invoke `/skill-name`. Keep supporting files together. A ZIP includes one skill, not all other skills it may reference; add dependencies from the library when needed.
+For Claude chat or LM Studio, paste a selected prompt or skill into a new chat. For Claude Code, extract a downloaded skill folder into `.claude/skills/` in your project, then invoke `/skill-name`. Keep supporting files together. A ZIP includes one skill, not all other skills it may reference; add dependencies from the library when needed.
 
-For LM Studio, you can save `adapters/base-system.txt` as a system prompt in a named Preset, then paste the chosen workflow, context and task into the user message. The bundle also includes those working instructions for a single-message workflow. The same text works in Claude chat. The destination selector labels the export; it does not call either service or emulate agent capabilities.
+For LM Studio, you can save `adapters/base-system.txt` as a system prompt in a named Preset, then paste the chosen workflow, context and task into the user message. The same prompt text works in Claude chat. The library does not call either service or emulate agent capabilities.
 
-Upstream skills may require tools, subagents, an issue tracker, other skills, or setup. Copying instructions does not supply these capabilities. Start with the Personal workflows for chat-only models. Keep bundles small enough to fit the model's context window and leave room for its response.
+Upstream skills may require tools, subagents, an issue tracker, other skills, or setup. Copying instructions does not supply these capabilities. Start with the Personal workflows for chat-only models. Supply only the instructions and context relevant to the task, leaving room for the model's response.
 
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [LM Studio Presets](https://lmstudio.ai/docs/app/presets)
@@ -59,7 +57,7 @@ Open `http://localhost:8765`. Stop the server with Ctrl+C. The hosted app has no
 
 ## Storage
 
-The published catalog is public and shared across devices. Favorites and explicitly saved prompts use browser localStorage and do not sync. Draft fields, handoffs, selections and generated bundles stay in memory and are cleared on reload; download what you want to keep. The app has no AI API calls, analytics, backend, or automatic uploads. Hosting providers still receive normal page and asset requests.
+The published catalog is public and shared across devices. Favorites and explicitly saved prompts use browser localStorage and do not sync. Draft fields and generated prompts stay in memory and are cleared on reload; download what you want to keep. The app has no AI API calls, analytics, backend, or automatic uploads. Hosting providers still receive normal page and asset requests.
 
 ## Credit and license
 
@@ -71,4 +69,10 @@ Personal workflows and the math-tutor prompt are separate from Matt Pocock's sou
 
 ## Verification
 
-Validated the catalog generator and JavaScript syntax. Browser checks covered search, skill details, prompt variable substitution, bundle assembly, and handoff generation/transfer. See `VERIFICATION.md` for final checks and known limits. No GitHub repository was created and no deployment was made; this is the requested ready-to-upload package.
+Validated the catalog generator and JavaScript syntax. Browser checks from the original version are recorded in VERIFICATION.md; the simplified version is checked separately. See `VERIFICATION.md` for final checks and known limits. No GitHub repository was created and no deployment was made; this is the requested ready-to-upload package.
+
+## Updating an existing deployment
+
+Replace the changed files from this package in your existing repository and commit them. Keep Pages set to `main` and `/docs`. The handoff and session bundle builders have been removed; Create handoff and Resume work are now prominent agent prompts. Existing browser-saved prompts and favorites retain their storage keys.
+
+The build generates content-versioned assets under `docs/assets/` so browsers do not reuse outdated scripts or styles after an update. Commit the regenerated `docs/index.html` and `docs/assets/` along with the other build outputs. Run the build after editing JavaScript or CSS as well as library content.
