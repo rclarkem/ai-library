@@ -1,1 +1,13 @@
-Create a handoff for a fresh session using the session-handoff workflow supplied with this message. Capture the goal, constraints, decisions and reasons, current state, changed files, actual checks and results, failed approaches, open questions, and next concrete action. Mark unknowns explicitly. Include essential context that would otherwise exist only in this chat. Output a restart message and the files to attach. If you cannot save files, output Markdown for me to save.
+Create a handoff from this conversation so a fresh agent can continue the work without access to this chat. Use the context and artifacts you actually have; do not invent missing information.
+
+Capture:
+- The current objective, acceptance criteria, constraints, and user corrections.
+- Completed work and the last verified state, including relevant files, sources, branch/commit and uncommitted changes when available.
+- Decisions and their reasons; failed approaches worth avoiding.
+- Checks actually run and results. Distinguish proposed checks and unverified claims.
+- Remaining work, blockers, unresolved questions, and the next concrete action.
+- Files or excerpts the next agent needs and why. A local path alone is insufficient if that agent cannot access it.
+
+Keep the handoff concise but sufficient to continue. Exclude credentials and secrets. Mark unknowns explicitly. Output it as copyable Markdown, followed by a short restart message. If file tools are available, save it to my chosen location, otherwise a dated file under context/handoffs/ in the active project; avoid overwriting an unrelated handoff. Without file tools, output the text for me to save.
+
+Do not perform further implementation while preparing the handoff.
