@@ -74,3 +74,5 @@ Validated the catalog generator and JavaScript syntax. Browser checks from the o
 ## Updating an existing deployment
 
 Replace the changed files from this package in your existing repository and commit them. Keep Pages set to `main` and `/docs`. The handoff and session bundle builders have been removed; Create handoff and Resume work are now prominent agent prompts. Existing browser-saved prompts and favorites retain their storage keys.
+
+The build generates content-versioned assets under `docs/assets/` so browsers do not reuse outdated scripts or styles after an update. Commit the regenerated `docs/index.html` and `docs/assets/` along with the other build outputs. Run the build after editing JavaScript or CSS as well as library content.

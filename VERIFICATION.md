@@ -25,3 +25,7 @@ Limits:
 - Confirmed existing browser-saved prompts still load after the update.
 - Browser console reported no errors during these checks; JavaScript syntax check passed.
 - The generated catalog still has 37 published entries. Browser-local entries are separate and are not included in the package.
+
+## Deployment cache fix
+
+The simplified HTML originally reused the previous version's asset URLs. Cached JavaScript could attach filter handlers, then fail on a removed builder control before initial rendering or shortcut registration. The old CSS also lacked the shortcut card styles. The build now emits content-hashed filenames for CSS, catalog, and application JavaScript and updates all three HTML references. Checked that each referenced asset exists, matches its source, and has the expected SHA-256 filename.
