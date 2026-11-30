@@ -1,0 +1,1 @@
+Use the attached handoff to continue the task. Apply the resume-session workflow supplied with this message. Verify relevant state where tools allow, briefly state the objective and next action, then continue. Distinguish evidence from assumptions. Ask for missing files only when they are needed for the next step.
