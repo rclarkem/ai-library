@@ -118,3 +118,10 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 ## Larger Getting started text
 
 - Increased the paragraph text on the Getting started page from 11.52px to 14px. Other text is unchanged.
+
+## Old asset cleanup
+
+- Deleted 18 old files from `docs/assets/`: 16 versions replaced more than three hours earlier and 2 never referenced by any version of the page on `main`. GitHub Pages sent `cache-control: max-age=600` for the page and the script checked. Seven more recently replaced files were left in place; the next build is expected to remove them.
+- The build now removes other hashed asset files, except those used by the new build or by `docs/index.html` on `origin/main`.
+- In temporary copies of the repository: unchanged content left `index.html` unchanged and removed the 7 older files; editing `app.js` kept the published script and the new one, and a second edit removed the intermediate one; files not matching the generated name pattern were kept; with no `origin/main` ref, outside a Git repository, or without Git available, the build kept old files and said so.
+- Not tested: a browser holding an old cached page after the files are removed.
