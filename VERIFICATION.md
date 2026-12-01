@@ -75,3 +75,11 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - Checked the 9 new ZIPs for integrity and listed their skill folders. The existing single-skill ZIPs are unchanged.
 - Headless Chrome checks on a local copy: button visibility, ZIP link and panel text for grill-me, wayfinder, tdd, teach, research-brief and math-tutor; combined copy sections (clipboard stubbed); plain copy still contains only the selected skill. No script errors were captured after page load. Reviewed the grill-me panel at 1300px and 500px widths.
 - Not tested: pasting a combined copy into a live model, or installing a dependency ZIP in Claude Code.
+
+## Agent export and favorites import fixes
+
+- **Export skills for agent** previously included only each `SKILL.md`. Each skill now also has a `files` list with its supporting Markdown, shell script templates, `agents/openai.yaml`, and the MIT license for upstream skills. The bundle format version is now 2.
+- In headless Chrome, captured the exported bundle and compared it with every single-skill ZIP: 30 skills, 109 files, matching paths and text contents. File permissions are not part of the bundle.
+- **Import JSON** now adds favorites to the existing ones instead of replacing them. Checked a backup with new, duplicate, unknown and non-string favorite IDs, a repeat import, an empty favorites list, and an invalid file. Existing favorites were kept in memory and browser storage. No script errors were captured after page load.
+- Removed the outdated README statement that nothing was deployed.
+- Not tested: giving the exported bundle to an agent to install.

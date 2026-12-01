@@ -13,13 +13,13 @@ The math-tutor prompt preserves your instructions. The templator rearranges the 
 
 ## Good next additions
 
-The library already covers the core workflow. The most useful additions that stay within scope are tags and collections for grouping prompts, a small changelog/version field for each entry, and model-specific copy formats. Local favorites and saved prompts can be backed up with **Export local data**, which creates a JSON file. Store that file in Google Drive, iCloud, Dropbox, or another location you trust, then use **Import JSON** on another device. The site never uploads or syncs that file itself.
+The library already covers the core workflow. The most useful additions that stay within scope are tags and collections for grouping prompts, a small changelog/version field for each entry, and model-specific copy formats. Local favorites and saved prompts can be backed up with **Export local data**, which creates a JSON file. Store that file in Google Drive, iCloud, Dropbox, or another location you trust, then use **Import JSON** on another device. Importing adds the file’s favorites to the ones already in that browser. The site never uploads or syncs that file itself.
 
 ## Ownership and metadata
 
 Published skills and prompts are read-only in the web app. The repository owner updates their content and frontmatter, then rebuilds and publishes `docs/`. Prompt metadata fields include version, last updated date, compatible models, and source. The Prompt templator includes those fields when saving a local prompt or downloading a Markdown prompt with frontmatter. Browser-saved prompts are local copies and can be removed or exported by the user.
 
-The **Export skills for agent** control creates a separate `workbench-agent-skills.json` bundle containing each published `SKILL.md`, its metadata, and installation guidance for Claude Code, Codex, and other agent environments. Give that file to an agent and ask it to create one skill folder per entry in the environment's supported skills directory. Prompts are intentionally excluded from this bundle; they remain part of the Workbench backup format.
+The **Export skills for agent** control creates a separate `workbench-agent-skills.json` bundle containing each published skill’s `SKILL.md`, supporting files, metadata, the MIT license for upstream skills, and installation guidance for Claude Code, Codex, and other agent environments. Give that file to an agent and ask it to create one skill folder per entry in the environment's supported skills directory. Prompts are intentionally excluded from this bundle; they remain part of the Workbench backup format.
 
 ## Claude and LM Studio
 
@@ -71,7 +71,7 @@ The site footer credits both the upstream author and **Reina Mitchell**, with a 
 
 ## Verification
 
-Validated the catalog generator and JavaScript syntax. Browser checks from the original version are recorded in VERIFICATION.md; the simplified version is checked separately. See `VERIFICATION.md` for final checks and known limits. No GitHub repository was created and no deployment was made; this is the requested ready-to-upload package.
+Validated the catalog generator and JavaScript syntax. Browser checks from the original version are recorded in VERIFICATION.md; the simplified version is checked separately. See `VERIFICATION.md` for final checks and known limits.
 
 ## Updating an existing deployment
 
