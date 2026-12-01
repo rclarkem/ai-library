@@ -83,3 +83,12 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - **Import JSON** now adds favorites to the existing ones instead of replacing them. Checked a backup with new, duplicate, unknown and non-string favorite IDs, a repeat import, an empty favorites list, and an invalid file. Existing favorites were kept in memory and browser storage. No script errors were captured after page load.
 - Removed the outdated README statement that nothing was deployed.
 - Not tested: giving the exported bundle to an agent to install.
+
+## Works in plain chat filter
+
+- Added `compatibility.json` with a tag for each of the 37 published entries, a **Works in plain chat?** filter, and the tag and any note in the detail panel. The build reported no missing or unknown IDs. Upstream skill files are unchanged.
+- Headless Chrome on a temporary copy: 37 entries with no tag filter; 17 chat-ready, 9 chat with limits, 11 needs agent. Checked combinations with the source, type, Saved and search filters, an empty result, and detail text for grill-me, tdd, wizard, math-tutor and research-question.
+- A browser-saved prompt appeared only without a tag filter, and its detail panel showed no tag. No script errors were captured after page load.
+- Reviewed the filter and the grill-me panel in dark mode at 1300px and 500px (filter) and 500px (panel). Light mode was not checked.
+- Tags are judgements from reading the main instructions (long lines were truncated; supporting files were not reread). They have not been tested with a live model.
+- Not tested: the build's invalid-tag and missing-ID messages.

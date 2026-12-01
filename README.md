@@ -27,7 +27,7 @@ For Claude chat or LM Studio, paste a selected prompt or skill into a new chat. 
 
 For LM Studio, you can save `adapters/base-system.txt` as a system prompt in a named Preset, then paste the chosen workflow, context and task into the user message. The same prompt text works in Claude chat. The library does not call either service or emulate agent capabilities.
 
-Upstream skills may require tools, subagents, an issue tracker, other skills, or setup. Copying instructions does not supply these capabilities. Start with the Personal workflows for chat-only models. Supply only the instructions and context relevant to the task, leaving room for the model's response.
+Upstream skills may require tools, subagents, an issue tracker, other skills, or setup. Copying instructions does not supply these capabilities. Use the **Works in plain chat?** filter in the library: **Chat-ready** items do their main job in chat, though you may need to paste in material or save the output; **Chat with limits** items need you to do some steps yourself or lose some features; **Needs agent** items rely on an agent that can work with files or code, run helper agents, or use an issue tracker. The tags are judgements from reading the instructions, not model test results. Prompts saved in your browser have no tag. Supply only the instructions and context relevant to the task, leaving room for the model's response.
 
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [LM Studio Presets](https://lmstudio.ai/docs/app/presets)
@@ -36,6 +36,8 @@ Upstream skills may require tools, subagents, an issue tracker, other skills, or
 ## Add and update content
 
 Add a prompt as `prompts/your-prompt.md`. Use `{{UPPERCASE_VARIABLE}}` placeholders for fields displayed in the detail panel. Add a skill as `skills/your-skill/SKILL.md`, with YAML `name` and `description` fields on single lines. Put supporting Markdown files inside that skill folder.
+
+Give each published item a plain-chat tag in `compatibility.json`, keyed by its catalog ID (`personal-name` for your skills, `matt-name` for upstream skills, `prompt-filename` for prompts). Set `chat` to `ready`, `limited`, or `agent`, with an optional `note`. The build warns about missing or unknown IDs and stops on an invalid tag. Recheck tags after changing an item or updating the upstream snapshot.
 
 From the extracted library directory, rebuild with Python 3:
 

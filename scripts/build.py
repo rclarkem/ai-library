@@ -68,6 +68,14 @@ for item in skills.values():
 for p in sorted((ROOT/'prompts').glob('*.md')):
  raw=p.read_text().strip(); field,text=frontmatter(raw)
  items.append({'id':'prompt-'+p.stem,'name':field('name') or p.stem,'description':field('description') or text.splitlines()[0],'kind':'Prompt','source':field('source') or 'Personal','version':field('version') or '1.0.0','updated':field('updated') or '','models':field('models') or field('model') or '','text':text,'raw':raw,'references':[],'download':'','url':''})
+# Plain-chat tags live outside the skill files so the upstream snapshot stays unmodified.
+compatibility=json.loads((ROOT/'compatibility.json').read_text())
+for item in items:
+ tag=compatibility.get(item['id'],{})
+ if tag and tag.get('chat') not in ('ready','limited','agent'): raise ValueError(f'Invalid chat tag for {item["id"]} in compatibility.json')
+ if not tag: print(f'Warning: {item["id"]} has no chat tag in compatibility.json')
+ item['chat']=tag.get('chat',''); item['chatNote']=tag.get('note','')
+for ident in sorted(compatibility.keys()-{i['id'] for i in items}): print(f'Warning: compatibility.json lists unknown item "{ident}"')
 data={'items':items,'license':(ROOT/'vendor/mattpocock-skills/LICENSE').read_text(),'system':(ROOT/'adapters/base-system.txt').read_text(),'source':json.loads((ROOT/'sources.lock.json').read_text())['mattpocock-skills']}
 (OUT/'catalog.js').write_text('window.LIBRARY = '+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+';\n')
 (OUT/'.nojekyll').touch()
