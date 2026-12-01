@@ -59,3 +59,7 @@ footer{margin-top:56px;border-color:var(--line);font-family:ui-monospace,SFMono-
 :root[data-theme="dark"] header,:root[data-theme="dark"] aside,:root[data-theme="dark"] .card,:root[data-theme="dark"] .guide article,:root[data-theme="dark"] dialog,:root[data-theme="dark"] .search,:root[data-theme="dark"] input,:root[data-theme="dark"] textarea,:root[data-theme="dark"] select{background-color:var(--surface)}:root[data-theme="dark"] .hero-copy h1 span{color:var(--teal)}:root[data-theme="dark"] .orbit-pin{background:#090d09}
 @media(max-width:760px){.top-nav{display:none}main{padding:0 18px}.hero-copy{padding-top:44px}.hero-copy h1{font-size:clamp(3rem,15vw,5rem)}.hero-visual{height:300px}.orbit-one{width:220px;height:220px}.orbit-two{width:150px;height:150px}.orbit-three{width:300px;height:110px}.quick-start article{border-right:0;border-bottom:1px solid var(--line);padding:22px 0}.quick-start article:last-child{border-bottom:0}.cards{grid-template-columns:1fr}.section-rule{margin-top:32px}.pin-one{left:4%;top:12%}.pin-two{right:4%;top:20%}.pin-three{left:6%;bottom:10%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* The reference direction is carried by the system framing, not an illustration. */
+.hero-visual{display:none}
+.hero-copy{padding-bottom:58px;border-bottom:1px solid var(--line)}
