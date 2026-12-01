@@ -45,4 +45,11 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 
 - Reworked the visual system around the supplied Ledgerwell-style reference: technical black surfaces, lime signal color, uppercase system labels, thin construction lines, oversized editorial typography, and an orbital workflow map.
 - Replaced rounded dashboard treatment with square technical panels and a denser library grid while preserving the light theme and readable dark-mode contrast.
-- Confirmed the generated page exposes the orbital hero, session shortcuts, library filters, Matt Pocock attribution, and Reina Mitchell footer link after a clean build.
+- Confirmed the generated page exposes the technical hero, session shortcuts, library filters, Matt Pocock attribution, and Reina Mitchell footer link after a clean build.
+
+## Local library backup
+
+- Added **Export local data** and **Import JSON** controls beside the library filters.
+- Export includes browser-saved prompts and favorite item IDs in a versioned `workbench-local-library.json` file.
+- Import validates the file format, merges local prompts, restores favorites, and writes only to browser `localStorage`.
+- No account, API connection, analytics, or server-side storage is involved; users can place the exported JSON in their own cloud storage and import it elsewhere.

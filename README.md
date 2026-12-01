@@ -24,7 +24,7 @@ The math-tutor prompt preserves your instructions. The templator rearranges the 
 
 ## Good next additions
 
-The library already covers the core workflow. The most useful additions that stay within scope are tags and collections for grouping prompts, a small changelog/version field for each entry, and an import/export of browser-saved prompts so custom work can move between devices. Those can be added without a server or personal-data account system.
+The library already covers the core workflow. The most useful additions that stay within scope are tags and collections for grouping prompts, a small changelog/version field for each entry, and model-specific copy formats. Local favorites and saved prompts can be backed up with **Export local data**, which creates a JSON file. Store that file in Google Drive, iCloud, Dropbox, or another location you trust, then use **Import JSON** on another device. The site never uploads or syncs that file itself.
 
 ## Claude and LM Studio
 

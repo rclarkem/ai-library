@@ -63,3 +63,5 @@ footer{margin-top:56px;border-color:var(--line);font-family:ui-monospace,SFMono-
 /* The reference direction is carried by the system framing, not an illustration. */
 .hero-visual{display:none}
 .hero-copy{padding-bottom:58px;border-bottom:1px solid var(--line)}
+.filterline{flex-wrap:wrap}.data-actions{display:flex;gap:7px;margin-left:auto}.data-actions button{border-radius:0;background:transparent;border:1px solid var(--line);font: .62rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 10px}.data-actions button:hover{background:var(--surface-soft);color:var(--teal);border-color:var(--teal)}
+@media(max-width:760px){.data-actions{width:100%;margin-left:0}.data-actions button{flex:1}}
