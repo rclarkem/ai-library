@@ -27,11 +27,13 @@ def read_skill(path,source):
  refs=[]
  for p in sorted(path.parent.rglob('*.md')):
   if p!=path: refs.append({'path':p.relative_to(path.parent).as_posix(),'text':p.read_text()})
+ # Markdown references are shown and copied in the app. The agent export also needs everything else.
+ extras=[{'path':p.relative_to(path.parent).as_posix(),'text':p.read_text()} for p in sorted(path.parent.rglob('*')) if p.is_file() and p.suffix!='.md']
  ident=('personal-' if source=='Personal' else 'matt-')+name
  archive=OUT/'downloads'/f'{ident}.zip'
  folders[ident]=(path.parent,name,source)
  write_zip(archive,[folders[ident]])
- return {'id':ident,'name':name,'description':field('description'),'kind':'Skill','source':source,'version':field('version') or '1.0.0','updated':field('updated') or '','models':field('models') or field('model') or '','text':body,'raw':text,'references':refs,'download':'downloads/'+archive.name,'url':('https://github.com/mattpocock/skills/tree/'+json.loads((ROOT/'sources.lock.json').read_text())['mattpocock-skills']['commit']+'/'+path.parent.relative_to(ROOT/'vendor/mattpocock-skills').as_posix()) if source!='Personal' else ''}
+ return {'id':ident,'name':name,'description':field('description'),'kind':'Skill','source':source,'version':field('version') or '1.0.0','updated':field('updated') or '','models':field('models') or field('model') or '','text':body,'raw':text,'references':refs,'extras':extras,'download':'downloads/'+archive.name,'url':('https://github.com/mattpocock/skills/tree/'+json.loads((ROOT/'sources.lock.json').read_text())['mattpocock-skills']['commit']+'/'+path.parent.relative_to(ROOT/'vendor/mattpocock-skills').as_posix()) if source!='Personal' else ''}
 for p in sorted((ROOT/'skills').glob('*/SKILL.md')): items.append(read_skill(p,'Personal'))
 for category in ('engineering','productivity'):
  for p in sorted((ROOT/f'vendor/mattpocock-skills/skills/{category}').glob('*/SKILL.md')): items.append(read_skill(p,'Matt Pocock'))
@@ -66,7 +68,7 @@ for item in skills.values():
 for p in sorted((ROOT/'prompts').glob('*.md')):
  raw=p.read_text().strip(); field,text=frontmatter(raw)
  items.append({'id':'prompt-'+p.stem,'name':field('name') or p.stem,'description':field('description') or text.splitlines()[0],'kind':'Prompt','source':field('source') or 'Personal','version':field('version') or '1.0.0','updated':field('updated') or '','models':field('models') or field('model') or '','text':text,'raw':raw,'references':[],'download':'','url':''})
-data={'items':items,'system':(ROOT/'adapters/base-system.txt').read_text(),'source':json.loads((ROOT/'sources.lock.json').read_text())['mattpocock-skills']}
+data={'items':items,'license':(ROOT/'vendor/mattpocock-skills/LICENSE').read_text(),'system':(ROOT/'adapters/base-system.txt').read_text(),'source':json.loads((ROOT/'sources.lock.json').read_text())['mattpocock-skills']}
 (OUT/'catalog.js').write_text('window.LIBRARY = '+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+';\n')
 (OUT/'.nojekyll').touch()
 print(f'Built {len(items)} entries, {len(skills)} skill ZIPs, and {sum(bool(i["bundle"]) for i in skills.values())} ZIPs with dependencies.')
