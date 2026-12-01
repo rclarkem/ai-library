@@ -23,7 +23,7 @@ The **Export skills for agent** control creates a separate `workbench-agent-skil
 
 ## Claude and LM Studio
 
-For Claude chat or LM Studio, paste a selected prompt or skill into a new chat. For Claude Code, extract a downloaded skill folder into `.claude/skills/` in your project, then invoke `/skill-name`. Keep supporting files together. A ZIP includes one skill, not all other skills it may reference; add dependencies from the library when needed.
+For Claude chat or LM Studio, paste a selected prompt or skill into a new chat. For Claude Code, extract a downloaded skill folder into `.claude/skills/` in your project, then invoke `/skill-name`. Keep supporting files together. Some skills call other skills. For those, the detail panel lists the dependencies, including indirect ones, and offers **Copy with dependencies** (one block of text with every needed skill and its supporting files, for chat) and **Download ZIP with dependencies** (one folder per skill, for Claude Code). The regular copy and ZIP include only the selected skill. The build detects dependencies from lines that say to call the Skill tool with a quoted skill name; plain `/skill-name` mentions, such as setup instructions for you to run yourself, are not bundled.
 
 For LM Studio, you can save `adapters/base-system.txt` as a system prompt in a named Preset, then paste the chosen workflow, context and task into the user message. The same prompt text works in Claude chat. The library does not call either service or emulate agent capabilities.
 
