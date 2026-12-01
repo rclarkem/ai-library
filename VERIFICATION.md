@@ -60,3 +60,9 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - Downloaded prompts include those fields as Markdown frontmatter; saved local prompts retain them in browser storage and JSON backups.
 - Published catalog entries expose metadata in their detail view and are explicitly read-only. Repository owners update published skills and prompts through source Markdown frontmatter and the build script.
 - Primary action buttons now use dark text on the lime accent for readable contrast.
+
+## Agent skill bundle
+
+- Added **Export skills for agent**, separate from the Workbench local backup export.
+- The agent bundle includes every published `SKILL.md`, metadata, stable folder paths, and installation guidance for Claude Code, Codex, and other agent environments.
+- Prompts remain excluded from the agent bundle and continue using the Workbench backup JSON format.
