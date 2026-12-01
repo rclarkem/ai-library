@@ -1,17 +1,6 @@
 # Workbench — a portable AI library
 
-A static GitHub Pages app for finding, customizing and reusing skills, prompts and session context with Claude and LM Studio. Includes 27 Matt Pocock skills, 3 personal workflows, and 7 prompts including your engineering math tutor.
-
-## Publish to GitHub Pages
-
-1. Extract this package and create a public GitHub repository, for example `ai-library`.
-2. Upload the **contents** of `ai-library/` into the repository root. You should see `docs/`, `skills/`, `prompts/`, and this README at the root. Upload the extracted files, not the ZIP itself. For browser uploads, upload large folders in batches if needed; Git is another option.
-3. In repository **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/docs**, then save.
-4. Wait for the Pages deployment to finish. GitHub will display your published URL, normally `https://YOUR-USERNAME.github.io/ai-library/`.
-
-The `docs/` folder is prebuilt. No npm install, AI API key, backend, custom domain, or build workflow is required. Links use relative paths and work under a repository subpath. The app uses hash navigation, so refreshing a view does not require server route rewrites.
-
-[GitHub Pages setup documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+A static GitHub Pages app for finding, customizing and reusing skills, prompts and session context with Claude and LM Studio.
 
 ## Use the app
 
