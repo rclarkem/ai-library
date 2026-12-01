@@ -106,3 +106,11 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - Headless Chrome against a local server: for all 37 published entries, the figures matched the estimate of the text each button actually copied (clipboard stubbed), and the supporting-files figure appeared only where expected. Typing in a placeholder field updated the figure, and clearing it restored it. No script errors were captured.
 - Reviewed the grill-me panel in light mode at 1300px and dark mode at 500px.
 - Not tested: the estimates against any model's tokenizer.
+
+## Selecting items
+
+- **Select items** adds checkboxes to the cards and a bar with **Select all shown**, **Export selected for agent**, **Save selected** and **Clear**. The selection is separate from saved items and is cleared when selecting ends.
+- The selected export adds every required skill and the bar names them before exporting. Prompts can be saved but are left out of the agent export.
+- Headless Chrome against a local server (downloads captured in the page): selection kept across search, filters, opening an item and starring; hidden selections counted; button states; exporting grill-me included grilling; selecting everything produced the same skills as **Export skills for agent**; each single-skill export included all its required skills. No script errors were captured.
+- Checked that the bar stays at the top while scrolling, and that the selected card outline shows in light and dark mode. Reviewed screenshots at 1300px and 500px.
+- Not tested: giving a selected export to an agent, keyboard-only use, or a screen reader.
