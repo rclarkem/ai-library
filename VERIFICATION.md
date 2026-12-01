@@ -92,3 +92,10 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - Reviewed the filter and the grill-me panel in dark mode at 1300px and 500px (filter) and 500px (panel). Light mode was not checked.
 - Tags are judgements from reading the main instructions (long lines were truncated; supporting files were not reread). They have not been tested with a live model.
 - Not tested: the build's invalid-tag and missing-ID messages.
+
+## Links to individual items
+
+- Opening an item sets the address to `#library/<id>`. ✕, Escape and Back close it, and published items have a **Copy link** button.
+- Headless Chrome against a local server: open from a card title, the Open button and a home page shortcut; Back and Forward; ✕ and Escape; reload with an item open; following a link directly, then closing it; changing the address between items and views; unknown and malformed IDs; and opening and deleting a browser-saved prompt, which has no Copy link button. Search text and results were kept after Back. The copied link (clipboard stubbed) matched the item. No script errors were captured.
+- Reviewed the panel with the new button in dark mode at 1300px and 500px.
+- Not tested: Safari, Firefox, a real phone's Back gesture, light mode, or links on the published site.
