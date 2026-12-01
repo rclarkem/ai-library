@@ -125,3 +125,10 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - The build now removes other hashed asset files, except those used by the new build or by `docs/index.html` on `origin/main`.
 - In temporary copies of the repository: unchanged content left `index.html` unchanged and removed the 7 older files; editing `app.js` kept the published script and the new one, and a second edit removed the intermediate one; files not matching the generated name pattern were kept; with no `origin/main` ref, outside a Git repository, or without Git available, the build kept old files and said so.
 - Not tested: a browser holding an old cached page after the files are removed.
+
+## Build check on pull requests
+
+- Added `scripts/check_build.py` and `.github/workflows/check-build.yml`. The script builds in a temporary copy without `.git` and compares the result with `docs/`.
+- A rebuild in a fresh clone modified all 39 ZIPs although the sources were unchanged, so ZIPs are compared by entry names, contents and executable bits.
+- Local runs: the current repository and a fresh clone passed, and the repository's file list and Git status were unchanged by the check. It failed for an unrebuilt `app.js`, prompt or skill supporting file; a changed executable bit; a new asset left out; a leftover ZIP; a corrupt ZIP; and a build error. It passed after a rebuild.
+- Not covered: build warnings do not fail the check. The GitHub workflow had not run when this was written.
