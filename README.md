@@ -18,8 +18,13 @@ The `docs/` folder is prebuilt. No npm install, AI API key, backend, custom doma
 - **Library:** search, filter, save favorites, inspect instructions, fill prompt placeholders, copy text, and download skill ZIPs. Prominent Create handoff and Resume work shortcuts open self-contained prompts: paste Create handoff in your current chat, then paste the agent-generated handoff and Resume work into your new chat.
 - **Prompt templator:** load the engineering math tutor or a blank starting point; edit the role, format, method, extra instructions, and optional task. Copy or download the assembled prompt. “Save in this browser” adds a local library entry, separately from the published catalog. Each save creates a new entry. Remove local entries from their detail view.
 - **Getting started:** Claude and LM Studio usage, source attribution, and persistence details.
+- **Theme:** use the header toggle for light or dark mode. Your choice is saved in this browser and the initial theme is applied before the page paints to avoid a flash.
 
 The math-tutor prompt preserves your instructions. The templator rearranges the section labels, while leaving the editable instruction content intact. You can use it for non-math prompts too.
+
+## Good next additions
+
+The library already covers the core workflow. The most useful additions that stay within scope are tags and collections for grouping prompts, a small changelog/version field for each entry, and an import/export of browser-saved prompts so custom work can move between devices. Those can be added without a server or personal-data account system.
 
 ## Claude and LM Studio
 
@@ -66,6 +71,8 @@ The published catalog is public and shared across devices. Favorites and explici
 The imported collection is copyright © 2026 Matt Pocock and distributed under the MIT license. The complete original license is preserved at `vendor/mattpocock-skills/LICENSE`, included in every upstream skill ZIP, and published at `docs/MATT-POCOCK-LICENSE.txt`. The exact upstream revision and source URL are recorded in `sources.lock.json`. Retain the license when redistributing copies or substantial portions.
 
 Personal workflows and the math-tutor prompt are separate from Matt Pocock's source collection.
+
+The site footer credits both the upstream author and **Reina Mitchell**, with a link to [reinamitchell.com](https://reinamitchell.com).
 
 ## Verification
 

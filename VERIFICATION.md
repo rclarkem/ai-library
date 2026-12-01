@@ -29,3 +29,12 @@ Limits:
 ## Deployment cache fix
 
 The simplified HTML originally reused the previous version's asset URLs. Cached JavaScript could attach filter handlers, then fail on a removed builder control before initial rendering or shortcut registration. The old CSS also lacked the shortcut card styles. The build now emits content-hashed filenames for CSS, catalog, and application JavaScript and updates all three HTML references. Checked that each referenced asset exists, matches its source, and has the expected SHA-256 filename.
+
+## Design and theme update
+
+- Added Reina Mitchell attribution with a link to `https://reinamitchell.com` in the footer.
+- Added light and dark themes with a no-flash initial theme reader, system preference fallback, and browser-local persistence.
+- Checked the theme toggle in both directions and confirmed the accessible label changes.
+- Checked the initial page after reload: the catalog renders immediately without needing to switch filters.
+- Checked both session shortcut buttons open the intended prompts.
+- Checked the updated hashed assets and application syntax after rebuilding.

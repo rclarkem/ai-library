@@ -9,6 +9,7 @@ function toast(message){$('toast').textContent=message;$('toast').style.display=
 function textNode(tag,text,cls){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el;}
 async function copy(text){if(!text.trim()){toast('Create some content first.');return;}try{await navigator.clipboard.writeText(text);toast('Copied to clipboard');}catch{const area=document.createElement('textarea');area.value=text;($('detail').open?$('detail'):document.body).append(area);area.select();const ok=document.execCommand('copy');area.remove();toast(ok?'Copied to clipboard':'Clipboard unavailable. Select the text and copy manually.');}}
 function download(text,name){if(!text.trim()){toast('Create some content first.');return;}const url=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function setTheme(theme){document.documentElement.dataset.theme=theme;try{localStorage.setItem('workbench-theme',theme);}catch{}const dark=theme==='dark';$('theme-toggle').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');$('theme-toggle').querySelector('span:first-child').textContent=dark?'☀':'☾';$('theme-toggle').querySelector('.theme-label').textContent=dark?'Light mode':'Dark mode';}
 function view(name){if(!['library','guide','templator'].includes(name))name='library';document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==name+'-view');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));location.hash=name;}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>view(b.dataset.view)));
 window.addEventListener('hashchange',()=>view(location.hash.slice(1)));
@@ -20,6 +21,7 @@ function filledText(){let text=current.text;document.querySelectorAll('#variable
 function showDetail(item){current=item;$('detail-kind').textContent=`${item.kind} / ${item.source}`;$('detail-title').textContent=item.name;$('detail-description').textContent=item.description;$('detail-text').textContent=item.text;$('variables').replaceChildren();const variables=[...new Set([...item.text.matchAll(/\{\{([A-Z_]+)\}\}/g)].map(m=>m[1]))];variables.forEach((v,n)=>{const label=textNode('label',v.toLowerCase().replaceAll('_',' '));label.htmlFor='var-'+n;const input=document.createElement('input');input.id='var-'+n;input.dataset.variable=v;input.oninput=()=>$('detail-text').textContent=filledText();$('variables').append(label,input);});$('detail-support').textContent=item.references.length?`${item.references.length} supporting Markdown file(s). Included in the skill ZIP. Supply relevant files to your agent when needed.`:'Self-contained instructions. Tools mentioned by a workflow must be provided by your agent environment.';$('download-item').hidden=!item.download;$('download-item').href=item.download||'#';$('source-item').hidden=!item.url;$('source-item').href=item.url||'#';$('delete-local').hidden=!item.local;$('detail').showModal();}
 $('close-detail').onclick=()=>$('detail').close();$('copy-item').onclick=()=>copy(filledText());
 $('copy-system').onclick=()=>copy(window.LIBRARY.system);
+$('theme-toggle').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 $('nav-count').textContent=items.length;$('source-revision').textContent=`Snapshot: ${window.LIBRARY.source.commit.slice(0,12)} · Retrieved ${window.LIBRARY.source.retrieved}`;render();view(location.hash.slice(1));
 
 function persistPrompts(){localStorage.setItem('workbench-prompts',JSON.stringify(items.filter(i=>i.local).map(({id,name,text})=>({id,name,text}))));}
@@ -34,3 +36,4 @@ $('delete-local').onclick=()=>{if(!current?.local)return;const index=items.findI
 loadTemplate();
 
 document.querySelectorAll('[data-prompt]').forEach(button=>button.onclick=()=>showDetail(items.find(item=>item.id===button.dataset.prompt)));
+setTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
