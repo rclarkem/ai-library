@@ -26,6 +26,10 @@ The math-tutor prompt preserves your instructions. The templator rearranges the 
 
 The library already covers the core workflow. The most useful additions that stay within scope are tags and collections for grouping prompts, a small changelog/version field for each entry, and model-specific copy formats. Local favorites and saved prompts can be backed up with **Export local data**, which creates a JSON file. Store that file in Google Drive, iCloud, Dropbox, or another location you trust, then use **Import JSON** on another device. The site never uploads or syncs that file itself.
 
+## Ownership and metadata
+
+Published skills and prompts are read-only in the web app. The repository owner updates their content and frontmatter, then rebuilds and publishes `docs/`. Prompt metadata fields include version, last updated date, compatible models, and source. The Prompt templator includes those fields when saving a local prompt or downloading a Markdown prompt with frontmatter. Browser-saved prompts are local copies and can be removed or exported by the user.
+
 ## Claude and LM Studio
 
 For Claude chat or LM Studio, paste a selected prompt or skill into a new chat. For Claude Code, extract a downloaded skill folder into `.claude/skills/` in your project, then invoke `/skill-name`. Keep supporting files together. A ZIP includes one skill, not all other skills it may reference; add dependencies from the library when needed.

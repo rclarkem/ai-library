@@ -53,3 +53,10 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - Export includes browser-saved prompts and favorite item IDs in a versioned `workbench-local-library.json` file.
 - Import validates the file format, merges local prompts, restores favorites, and writes only to browser `localStorage`.
 - No account, API connection, analytics, or server-side storage is involved; users can place the exported JSON in their own cloud storage and import it elsewhere.
+
+## Prompt metadata and ownership
+
+- Added version, last-updated date, model compatibility, and source fields to the Prompt templator.
+- Downloaded prompts include those fields as Markdown frontmatter; saved local prompts retain them in browser storage and JSON backups.
+- Published catalog entries expose metadata in their detail view and are explicitly read-only. Repository owners update published skills and prompts through source Markdown frontmatter and the build script.
+- Primary action buttons now use dark text on the lime accent for readable contrast.
