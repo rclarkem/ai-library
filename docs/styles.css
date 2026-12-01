@@ -19,3 +19,15 @@ nav button.active,.quick-start article{background:var(--surface-soft)}
 pre{background:var(--code);border-color:var(--line)}code{background:var(--code)}
 footer{border-color:var(--line);color:var(--muted)}
 button:hover,.button:hover{background:var(--surface-soft);border-color:var(--teal)}.primary,.primary:hover{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* Editorial field-notes direction: visible grid, sharper cards, and a stronger rail. */
+:root{--page:#eeece5;--surface:#fbfaf6;--surface-soft:#e5f0ea;--ink:#18292b;--line:#d4d8d0;--muted:#657273;--teal:#0e6960;--teal-strong:#084b45}
+:root[data-theme="dark"]{--page:#0c1416;--surface:#172226;--surface-soft:#1a3835;--ink:#eef4ee;--line:#34474a;--muted:#9fb0b0;--teal:#70d2be;--teal-strong:#a1e0d2}
+body{background-color:var(--page);background-image:linear-gradient(90deg,transparent 0,transparent calc(100% - 1px),color-mix(in srgb,var(--line) 38%,transparent) calc(100% - 1px)),linear-gradient(color-mix(in srgb,var(--line) 25%,transparent) 1px,transparent 1px);background-size:100% 100%,100% 38px}
+header{height:76px;box-shadow:0 1px 0 color-mix(in srgb,var(--line) 75%,transparent)}
+aside{background:var(--teal);color:#eaf4ee;border-color:var(--teal)}.nav-label,.little-label{color:#9ed1c1}.sidebar-note{border-color:#4c8d7f}.sidebar-note small{color:#bad7ce}nav button{color:#e2eee9}nav button.active{background:#e8f2ed;color:var(--teal)}
+.brand-note{color:var(--muted)}.mark{background:var(--teal)}
+main{padding-top:58px}.eyebrow{font-size:.68rem;letter-spacing:.16em}.intro{max-width:620px}.quick-start{margin:36px 0 28px;gap:12px}.quick-start article{border-radius:4px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--teal);padding:24px 24px 22px;box-shadow:0 2px 0 color-mix(in srgb,var(--line) 50%,transparent)}.quick-start article:nth-child(2){border-top-color:#cf8e4d}.quick-start article:nth-child(2) .eyebrow{color:#b66c2d}
+.toolbar{margin-top:32px}.search{border-radius:4px;box-shadow:0 1px 0 color-mix(in srgb,var(--line) 60%,transparent)}.filters button{border-radius:3px}.cards{gap:12px}.card{border-radius:4px;min-height:242px;padding:20px;background:var(--surface);box-shadow:0 1px 0 color-mix(in srgb,var(--line) 60%,transparent)}.card:hover{transform:translateY(-3px);box-shadow:0 10px 25px color-mix(in srgb,#0e6960 12%,transparent)}.card h2{font-size:1.12rem}.card-bottom button{border-radius:3px}.badge{border-radius:3px}.star{border-radius:2px}
+footer{padding:32px 0 38px}
+:root[data-theme="dark"] aside{background:#102a28}.source-link{color:var(--teal)}

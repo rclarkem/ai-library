@@ -38,3 +38,4 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - Checked the initial page after reload: the catalog renders immediately without needing to switch filters.
 - Checked both session shortcut buttons open the intended prompts.
 - Checked the updated hashed assets and application syntax after rebuilding.
+- Reviewed the updated editorial field-notes direction in both themes: contrasting rail, sharper cards, visible grid texture, and distinct handoff/resume accents.
