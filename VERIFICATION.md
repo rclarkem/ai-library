@@ -39,3 +39,10 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - Checked both session shortcut buttons open the intended prompts.
 - Checked the updated hashed assets and application syntax after rebuilding.
 - Reviewed the updated editorial field-notes direction in both themes: contrasting rail, sharper cards, visible grid texture, and distinct handoff/resume accents.
+- Increased dark-mode contrast for body copy, secondary text, borders, buttons, placeholders, and the hero headline; verified the computed hero accent color is now `rgb(184, 203, 200)` against the dark surface.
+
+## Control-room visual update
+
+- Reworked the visual system around the supplied Ledgerwell-style reference: technical black surfaces, lime signal color, uppercase system labels, thin construction lines, oversized editorial typography, and an orbital workflow map.
+- Replaced rounded dashboard treatment with square technical panels and a denser library grid while preserving the light theme and readable dark-mode contrast.
+- Confirmed the generated page exposes the orbital hero, session shortcuts, library filters, Matt Pocock attribution, and Reina Mitchell footer link after a clean build.
