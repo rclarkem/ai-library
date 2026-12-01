@@ -114,3 +114,7 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - Headless Chrome against a local server (downloads captured in the page): selection kept across search, filters, opening an item and starring; hidden selections counted; button states; exporting grill-me included grilling; selecting everything produced the same skills as **Export skills for agent**; each single-skill export included all its required skills. No script errors were captured.
 - Checked that the bar stays at the top while scrolling, and that the selected card outline shows in light and dark mode. Reviewed screenshots at 1300px and 500px.
 - Not tested: giving a selected export to an agent, keyboard-only use, or a screen reader.
+
+## Larger Getting started text
+
+- Increased the paragraph text on the Getting started page from 11.52px to 14px. Other text is unchanged.
