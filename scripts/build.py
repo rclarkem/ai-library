@@ -1,6 +1,6 @@
 """Rebuild the static catalog and skill downloads using only Python's standard library."""
 from pathlib import Path
-import hashlib,json,re,zipfile
+import hashlib,json,re,subprocess,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs'; OUT.mkdir(exist_ok=True)
 (OUT/'downloads').mkdir(exist_ok=True)
@@ -86,14 +86,29 @@ print(f'Built {len(items)} entries, {len(skills)} skill ZIPs, and {sum(bool(i["b
 assets=OUT/'assets'
 assets.mkdir(exist_ok=True)
 index=(OUT/'index.html').read_text()
+built=set()
 for name in ('styles.css','catalog.js','app.js'):
  content=(OUT/name).read_bytes()
  digest=hashlib.sha256(content).hexdigest()[:16]
  stem,extension=name.rsplit('.',1)
  url=f'assets/{stem}.{digest}.{extension}'
  (OUT/url).write_bytes(content)
+ built.add(Path(url).name)
  pattern=r'((?:src|href)=")(?:(?:assets/)?'+re.escape(stem)+r'(?:\.[0-9a-f]+)?\.'+extension+r')(?:\?[^" ]*)?(")'
  index,count=re.subn(pattern,lambda m:m[1]+url+m[2],index)
  if count!=1: raise ValueError(f'Expected one asset reference for {name}; found {count}')
 (OUT/'index.html').write_text(index)
 print('Versioned CSS, catalog, and application assets by content hash.')
+
+# Remove old copies, keeping this build's files and the ones the published page
+# (origin/main) uses, so pages cached before an update keep working.
+def published_assets():
+ try: page=subprocess.run(['git','show','origin/main:docs/index.html'],cwd=ROOT,capture_output=True,text=True,encoding='utf-8',check=True).stdout
+ except (OSError,subprocess.CalledProcessError): return set()
+ return set(re.findall(r'(?:src|href)="assets/([^"?]+)"',page))
+published=published_assets()
+if published:
+ old=[p for p in assets.iterdir() if re.fullmatch(r'(?:styles|catalog|app)\.[0-9a-f]{16}\.(?:css|js)',p.name) and p.name not in built|published]
+ for p in old: p.unlink()
+ print(f'Removed {len(old)} old asset file(s).')
+else: print('Could not read the published page from origin/main; kept all old asset files.')
