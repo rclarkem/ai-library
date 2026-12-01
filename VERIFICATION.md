@@ -66,3 +66,12 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - Added **Export skills for agent**, separate from the Workbench local backup export.
 - The agent bundle includes every published `SKILL.md`, metadata, stable folder paths, and installation guidance for Claude Code, Codex, and other agent environments.
 - Prompts remain excluded from the agent bundle and continue using the Workbench backup JSON format.
+
+## Skill dependencies
+
+- Added **Copy with dependencies** and **Download ZIP with dependencies** for the 9 published skills that call other skills, including indirect calls. The detail panel lists them and no longer describes these skills as self-contained.
+- The build detects `call`/`calls`/`calling the Skill tool` lines with quoted skill names, in `SKILL.md` and supporting Markdown files. Differently worded calls are not detected; recheck after updating the upstream snapshot.
+- Cross-checked quoted skill names on every line mentioning the Skill tool against the detected direct calls: none missing.
+- Checked the 9 new ZIPs for integrity and listed their skill folders. The existing single-skill ZIPs are unchanged.
+- Headless Chrome checks on a local copy: button visibility, ZIP link and panel text for grill-me, wayfinder, tdd, teach, research-brief and math-tutor; combined copy sections (clipboard stubbed); plain copy still contains only the selected skill. No script errors were captured after page load. Reviewed the grill-me panel at 1300px and 500px widths.
+- Not tested: pasting a combined copy into a live model, or installing a dependency ZIP in Claude Code.
