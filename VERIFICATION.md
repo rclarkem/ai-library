@@ -99,3 +99,10 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - Headless Chrome against a local server: open from a card title, the Open button and a home page shortcut; Back and Forward; ✕ and Escape; reload with an item open; following a link directly, then closing it; changing the address between items and views; unknown and malformed IDs; and opening and deleting a browser-saved prompt, which has no Copy link button. Search text and results were kept after Back. The copied link (clipboard stubbed) matched the item. No script errors were captured.
 - Reviewed the panel with the new button in dark mode at 1300px and 500px.
 - Not tested: Safari, Firefox, a real phone's Back gesture, light mode, or links on the published site.
+
+## Size estimates
+
+- The item panel shows an estimated token count (characters ÷ 4, rounded) for **Copy text**, plus **Copy with dependencies** where offered. Items with supporting files but no dependencies also show those files' size, which **Copy text** leaves out.
+- Headless Chrome against a local server: for all 37 published entries, the figures matched the estimate of the text each button actually copied (clipboard stubbed), and the supporting-files figure appeared only where expected. Typing in a placeholder field updated the figure, and clearing it restored it. No script errors were captured.
+- Reviewed the grill-me panel in light mode at 1300px and dark mode at 500px.
+- Not tested: the estimates against any model's tokenizer.
