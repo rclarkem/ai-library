@@ -79,4 +79,6 @@ Validated the catalog generator and JavaScript syntax. Browser checks from the o
 
 Replace the changed files from this package in your existing repository and commit them. Keep Pages set to `main` and `/docs`. The handoff and session bundle builders have been removed; Create handoff and Resume work are now prominent agent prompts. Existing browser-saved prompts and favorites retain their storage keys.
 
+To check that `docs/` matches the sources without changing anything, run `python3 scripts/check_build.py`. GitHub runs the same check on each pull request to `main`. It compares ZIP files by their contents, not their timestamps, and ignores older copies in `docs/assets/`. The check reports problems; it does not rebuild or commit anything.
+
 The build generates content-versioned assets under `docs/assets/` so browsers do not reuse outdated scripts or styles after an update. Commit the regenerated `docs/index.html` and `docs/assets/` along with the other build outputs. Run the build after editing JavaScript or CSS as well as library content. The build also removes old asset copies, keeping the files used by the new build and by the published page on `origin/main`, so run `git fetch` first. If it cannot read that page, it removes nothing. A browser still holding an older page, for example after two updates within a few minutes, may need a refresh.
