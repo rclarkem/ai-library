@@ -132,3 +132,13 @@ The simplified HTML originally reused the previous version's asset URLs. Cached 
 - A rebuild in a fresh clone modified all 39 ZIPs although the sources were unchanged, so ZIPs are compared by entry names, contents and executable bits.
 - Local runs: the current repository and a fresh clone passed, and the repository's file list and Git status were unchanged by the check. It failed for an unrebuilt `app.js`, prompt or skill supporting file; a changed executable bit; a new asset left out; a leftover ZIP; a corrupt ZIP; and a build error. It passed after a rebuild.
 - Not covered: build warnings do not fail the check. The GitHub workflow had not run when this was written.
+
+## Categories
+
+- Added `categories.json` (8 categories; each of the 37 published entries has one primary and up to one secondary category), a category chip row with counts, the primary category on each card, and all categories in the detail panel. Upstream skill files are unchanged. The build reported no missing or unknown IDs.
+- Headless Chrome against a local server, 32 checks passed with no script errors captured: 37 entries with no chip; chip totals Code 12, Research 4, Planning & decisions 9, Issues & tickets 7, Handoffs & sessions 7, Writing & communication 6, Learning 2, Setup & workflow 3; Code plus Research showed 15 (an item in both counted once).
+- Chips combined as expected with the Prompts type button, source, plain-chat tag, search and Saved; chip counts updated to match the other filters; an empty result showed the empty message. Select all shown selected only the filtered items. A browser-saved prompt appeared only with no chip chosen.
+- Screenshots reviewed in light and dark mode at 1200px. The chip row wraps onto two lines there. Narrower widths and a phone were not checked.
+- In temporary copies of the repository, the build stopped for an unknown category, an empty list and a repeated category, and warned for a missing item and an unknown item ID.
+- Categories are judgements from the item descriptions and opening text; supporting files were not reread. No item is specific to Jira, so there is no Jira category.
+- Not tested: Safari, Firefox, a real phone, screen readers, keyboard-only use.

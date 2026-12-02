@@ -76,7 +76,20 @@ for item in items:
  if not tag: print(f'Warning: {item["id"]} has no chat tag in compatibility.json')
  item['chat']=tag.get('chat',''); item['chatNote']=tag.get('note','')
 for ident in sorted(compatibility.keys()-{i['id'] for i in items}): print(f'Warning: compatibility.json lists unknown item "{ident}"')
-data={'items':items,'license':(ROOT/'vendor/mattpocock-skills/LICENSE').read_text(),'system':(ROOT/'adapters/base-system.txt').read_text(),'source':json.loads((ROOT/'sources.lock.json').read_text())['mattpocock-skills']}
+# Categories also live outside the skill files. The first category listed for an item is its primary one.
+categories=json.loads((ROOT/'categories.json').read_text())
+category_ids=[c['id'] for c in categories['categories']]
+if len(set(category_ids))!=len(category_ids): raise ValueError('Duplicate category ID in categories.json')
+for item in items:
+ tags=categories['items'].get(item['id'])
+ if tags is None: print(f'Warning: {item["id"]} has no categories in categories.json'); tags=[]
+ elif not tags: raise ValueError(f'Empty category list for {item["id"]} in categories.json')
+ if len(set(tags))!=len(tags): raise ValueError(f'Duplicate category for {item["id"]} in categories.json')
+ for tag in tags:
+  if tag not in category_ids: raise ValueError(f'Unknown category "{tag}" for {item["id"]} in categories.json')
+ item['categories']=tags
+for ident in sorted(categories['items'].keys()-{i['id'] for i in items}): print(f'Warning: categories.json lists unknown item "{ident}"')
+data={'categories':categories['categories'],'items':items,'license':(ROOT/'vendor/mattpocock-skills/LICENSE').read_text(),'system':(ROOT/'adapters/base-system.txt').read_text(),'source':json.loads((ROOT/'sources.lock.json').read_text())['mattpocock-skills']}
 (OUT/'catalog.js').write_text('window.LIBRARY = '+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+';\n')
 (OUT/'.nojekyll').touch()
 print(f'Built {len(items)} entries, {len(skills)} skill ZIPs, and {sum(bool(i["bundle"]) for i in skills.values())} ZIPs with dependencies.')
