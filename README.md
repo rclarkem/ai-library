@@ -4,7 +4,7 @@ A static GitHub Pages app for finding, customizing and reusing skills, prompts a
 
 ## Use the app
 
-- **Library:** search, filter, save favorites, select several items to save or export their skills for an agent (required skills are added automatically), inspect instructions, fill prompt placeholders, copy text, and download skill ZIPs. Each item has its own address (for example `#library/matt-grill-me`), with a **Copy link** button for published items; prompts saved in your browser open only in that browser. The item panel shows an estimated size in tokens (about four characters each) for what each copy button copies; it is a rough guide, not a model’s actual count. Prominent Create handoff and Resume work shortcuts open self-contained prompts: paste Create handoff in your current chat, then paste the agent-generated handoff and Resume work into your new chat.
+- **Library:** search, filter (by source, plain-chat tag, type and category), save favorites, select several items to save or export their skills for an agent (required skills are added automatically), inspect instructions, fill prompt placeholders, copy text, and download skill ZIPs. Each item has its own address (for example `#library/matt-grill-me`), with a **Copy link** button for published items; prompts saved in your browser open only in that browser. The item panel shows an estimated size in tokens (about four characters each) for what each copy button copies; it is a rough guide, not a model’s actual count. Prominent Create handoff and Resume work shortcuts open self-contained prompts: paste Create handoff in your current chat, then paste the agent-generated handoff and Resume work into your new chat.
 - **Prompt templator:** load the engineering math tutor or a blank starting point; edit the role, format, method, extra instructions, and optional task. Copy or download the assembled prompt. “Save in this browser” adds a local library entry, separately from the published catalog. Each save creates a new entry. Remove local entries from their detail view.
 - **Getting started:** Claude and LM Studio usage, source attribution, and persistence details.
 - **Theme:** use the header toggle for light or dark mode. Your choice is saved in this browser and the initial theme is applied before the page paints to avoid a flash.
@@ -39,6 +39,8 @@ Add a prompt as `prompts/your-prompt.md`. Use `{{UPPERCASE_VARIABLE}}` placehold
 
 Give each published item a plain-chat tag in `compatibility.json`, keyed by its catalog ID (`personal-name` for your skills, `matt-name` for upstream skills, `prompt-filename` for prompts). Set `chat` to `ready`, `limited`, or `agent`, with an optional `note`. The build warns about missing or unknown IDs and stops on an invalid tag. Recheck tags after changing an item or updating the upstream snapshot.
 
+Categories live in `categories.json`: a `categories` list (`id` and `label`, in display order) and an `items` map from catalog ID to a list of category IDs. The first ID in an item's list is its primary category, shown on its card; all of them are shown in its detail panel. Choosing several category chips shows items in any of them, combined with the other filters. The build warns about missing or unknown item IDs and stops on an unknown, empty or repeated category. Browser-saved prompts have no category and appear only when no category is chosen. Recheck categories when adding an item or updating the upstream snapshot.
+
 From the extracted library directory, rebuild with Python 3:
 
 ```sh
@@ -47,7 +49,9 @@ python3 scripts/build.py
 
 Commit both the source changes and the regenerated `docs/` files. GitHub Pages serves the prebuilt catalog; editing a source prompt without rebuilding does not change the website. Exported local prompts must be added to `prompts/` and rebuilt to become available across devices.
 
-The full upstream snapshot is in `vendor/mattpocock-skills/`; the app indexes its `engineering` and `productivity` categories. Keep your changes in `skills/` and `prompts/`. To update upstream, obtain a fresh checkout, review changes, replace the vendor snapshot, update its SHA/date in `sources.lock.json`, and rebuild. There are no automatic updates.
+Upstream skills are not stored in this repository. `sources.lock.json` pins one commit of [mattpocock/skills](https://github.com/mattpocock/skills), and `upstream.lock.json` lists the files used from its `engineering` and `productivity` categories with a SHA-256 for each. The build reads them from GitHub to index names, descriptions and dependencies; the website loads the text from GitHub in the visitor's browser. Both reject a file that does not match its fingerprint. Keep your changes in `skills/` and `prompts/`.
+
+Building, `check_build.py` and using upstream skills on the site need access to GitHub. To move to a newer upstream revision, run `python3 scripts/update_upstream.py <full-commit-sha>`, read the changes at the compare link it prints, then rebuild. There are no automatic updates.
 
 ## Preview locally
 
@@ -63,9 +67,9 @@ The published catalog is public and shared across devices. Favorites and explici
 
 ## Credit and license
 
-**Matt Pocock** created the upstream skills collection: **[mattpocock/skills](https://github.com/mattpocock/skills)**. His engineering and productivity skills are included as an unmodified snapshot and labeled “Matt Pocock” throughout the app. This project is an independent library interface and does not imply his endorsement.
+**Matt Pocock** created the upstream skills collection: **[mattpocock/skills](https://github.com/mattpocock/skills)**. His engineering and productivity skills are loaded unmodified from that repository and labeled “Matt Pocock” throughout the app. This project is an independent library interface and does not imply his endorsement.
 
-The imported collection is copyright © 2026 Matt Pocock and distributed under the MIT license. The complete original license is preserved at `vendor/mattpocock-skills/LICENSE`, included in every upstream skill ZIP, and published at `docs/MATT-POCOCK-LICENSE.txt`. The exact upstream revision and source URL are recorded in `sources.lock.json`. Retain the license when redistributing copies or substantial portions.
+The imported collection is copyright © 2026 Matt Pocock and distributed under the MIT license. The complete original license is included in every upstream skill ZIP and agent export, and published at `docs/MATT-POCOCK-LICENSE.txt`. The exact upstream revision and source URL are recorded in `sources.lock.json`. Retain the license when redistributing copies or substantial portions.
 
 Personal workflows and the math-tutor prompt are separate from Matt Pocock's source collection.
 
