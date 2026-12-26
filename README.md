@@ -49,7 +49,9 @@ python3 scripts/build.py
 
 Commit both the source changes and the regenerated `docs/` files. GitHub Pages serves the prebuilt catalog; editing a source prompt without rebuilding does not change the website. Exported local prompts must be added to `prompts/` and rebuilt to become available across devices.
 
-The full upstream snapshot is in `vendor/mattpocock-skills/`; the app indexes its `engineering` and `productivity` categories. Keep your changes in `skills/` and `prompts/`. To update upstream, obtain a fresh checkout, review changes, replace the vendor snapshot, update its SHA/date in `sources.lock.json`, and rebuild. There are no automatic updates.
+Upstream skills are not stored in this repository. `sources.lock.json` pins one commit of [mattpocock/skills](https://github.com/mattpocock/skills), and `upstream.lock.json` lists the files used from its `engineering` and `productivity` categories with a SHA-256 for each. The build reads them from GitHub to index names, descriptions and dependencies; the website loads the text from GitHub in the visitor's browser. Both reject a file that does not match its fingerprint. Keep your changes in `skills/` and `prompts/`.
+
+Building, `check_build.py` and using upstream skills on the site need access to GitHub. To move to a newer upstream revision, run `python3 scripts/update_upstream.py <full-commit-sha>`, read the changes at the compare link it prints, then rebuild. There are no automatic updates.
 
 ## Preview locally
 
@@ -65,9 +67,9 @@ The published catalog is public and shared across devices. Favorites and explici
 
 ## Credit and license
 
-**Matt Pocock** created the upstream skills collection: **[mattpocock/skills](https://github.com/mattpocock/skills)**. His engineering and productivity skills are included as an unmodified snapshot and labeled “Matt Pocock” throughout the app. This project is an independent library interface and does not imply his endorsement.
+**Matt Pocock** created the upstream skills collection: **[mattpocock/skills](https://github.com/mattpocock/skills)**. His engineering and productivity skills are loaded unmodified from that repository and labeled “Matt Pocock” throughout the app. This project is an independent library interface and does not imply his endorsement.
 
-The imported collection is copyright © 2026 Matt Pocock and distributed under the MIT license. The complete original license is preserved at `vendor/mattpocock-skills/LICENSE`, included in every upstream skill ZIP, and published at `docs/MATT-POCOCK-LICENSE.txt`. The exact upstream revision and source URL are recorded in `sources.lock.json`. Retain the license when redistributing copies or substantial portions.
+The imported collection is copyright © 2026 Matt Pocock and distributed under the MIT license. The complete original license is included in every upstream skill ZIP and agent export, and published at `docs/MATT-POCOCK-LICENSE.txt`. The exact upstream revision and source URL are recorded in `sources.lock.json`. Retain the license when redistributing copies or substantial portions.
 
 Personal workflows and the math-tutor prompt are separate from Matt Pocock's source collection.
 
